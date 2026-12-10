@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-054321-1B2A-RatherConnectedGeneralPositionPolynomialRealRoots",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a nonempty finite connected simple undirected graph. Does its general position polynomial $\\psi(G;x)$ have only real zeros if and only if $G$ is complete?",
+          "title": "Real-rootedness of general position polynomials of connected graphs (Rather, §8, item 1)",
+          "value": "The classification determines which connected graphs have general position polynomials with only real zeros, including the connected members of the chordal, bipartite and claw-free families highlighted by Rather."
+        },
+        "zh": {
+          "statement": "设 $G$ 是非空有限连通无向简单图。$G$ 的一般位置多项式 $\\psi(G;x)$ 的所有零点都是实数，当且仅当 $G$ 是完全图吗？",
+          "title": "连通图的一般位置多项式何时只有实根（Rather，第 8 节第 1 项）",
+          "value": "这一分类确定哪些连通图的一般位置多项式只有实根，也同时判定 Rather 所列弦图、二部图和无爪图中的连通成员。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bilal Ahmad Rather"
+        ],
+        "locator": "arXiv:2603.06930v3, §8, item 1, printed and PDF p. 29, restricted to nonempty finite connected graphs. Definitions in §1, pp. 1–2, and §2, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Rather asks for real-rootedness results for graph families and singles out chordal, bipartite and claw-free graphs. The linked TrureTuring theorem characterizes real-rootedness for every nonempty finite connected simple graph.",
+        "revision": "e276029d184b90fad4d9614b441ae51739dc529a",
+        "sha256": "6652de8b5c1374385eaf8ff2024e27947109685c4efb8e9bcf284c50c16897c0"
+      },
+      "state": "preparing",
+      "target_digest": "8316c944049da0083f869858081358b064d607a1962ae6be6a89d7b3d32f453c"
+    }
+  }
 }
