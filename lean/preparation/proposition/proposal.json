@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a nonempty finite connected simple undirected graph.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V), Nonempty V → G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For vertices $u,v$ of $G$, let $d_G(u,v)$ be their shortest-path distance.",
+      "id": "shortest-path-distance",
+      "lean_fragment": "  G.dist u v + G.dist v w = G.dist u w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq V(G)$ is in general position if it contains no pairwise distinct $u,v,w$ with $d_G(u,w)=d_G(u,v)+d_G(v,w)$.",
+      "id": "general-position-sets",
+      "lean_fragment": "  ∀ u ∈ S, ∀ v ∈ S, ∀ w ∈ S, u ≠ v → v ≠ w → u ≠ w → ¬ RatherGP.OnGeodesic G u v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k\\ge 0$, let $\\alpha_k(G)$ be the number of $k$-element general position sets, including the empty set when $k=0$.",
+      "id": "coefficient-count",
+      "lean_fragment": "  ((Finset.univ : Finset (Finset V)).filter fun S =>\n    S.card = k ∧ RatherGP.IsGeneralPosition G S).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\psi(G;x)=\\sum_{k=0}^{|V(G)|}\\alpha_k(G)x^k.\n$$",
+      "id": "generating-polynomial",
+      "lean_fragment": "  ∑ k ∈ Finset.range (Fintype.card V + 1), C (RatherGP.alpha G k : ℤ) * X ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Having only real zeros means that every $z\\in\\mathbb C$ satisfying $\\psi(G;z)=0$ has $\\operatorname{Im}z=0$.",
+      "id": "real-zeros",
+      "lean_fragment": "  ∀ z : ℂ, aeval z (RatherGP.psi G) = 0 → z.im = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does its general position polynomial $\\psi(G;x)$ have only real zeros if and only if $G$ is complete?",
+      "id": "connected-equivalence",
+      "lean_fragment": "    (RatherGP.IsRealRooted G ↔ G = ⊤)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e276029d184b90fad4d9614b441ae51739dc529a",
+  "reading": {
+    "en": {
+      "contribution": "The registered question asks for an exact criterion on nonempty finite connected simple graphs. It tests whether the polynomial has only real zeros exactly when the graph is complete.",
+      "credit": "Bilal Ahmad Rather proposed the research direction in arXiv:2603.06930v3, §8, item 1. TrureTuring contributors proved the precise connected-graph classification in RatherGPRealRooted.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Rather asks about real-rootedness of general position polynomials across graph families, highlighting chordal, bipartite, and claw-free graphs.",
+      "statement": "Let $G$ be a nonempty finite connected simple undirected graph. Does its general position polynomial $\\psi(G;x)$ have only real zeros if and only if $G$ is complete?",
+      "title": "Real-rootedness of general position polynomials of connected graphs (Rather, §8, item 1)"
+    },
+    "zh": {
+      "contribution": "本站将连通情形固定为一个充要条件问题。对每个非空有限连通无向简单图，判定其一般位置多项式只有实零点是否恰好等价于该图为完全图。",
+      "credit": "Bilal Ahmad Rather 在 arXiv:2603.06930v3 第 8 节第 1 项提出这一方向。连通图的完整充要分类由 TrureTuring 贡献者证明，固定声明为提交 60e05b8f00446405fcf3d4251896a4c004852ef7 中的 RatherGPRealRooted.result。",
+      "motivation": "Rather 询问图族的一般位置多项式何时只有实零点，并特别指出弦图、二部图和无爪图值得研究。",
+      "statement": "设 $G$ 是非空有限连通无向简单图。$G$ 的一般位置多项式 $\\psi(G;x)$ 的所有零点都是实数，当且仅当 $G$ 是完全图吗？",
+      "title": "连通图的一般位置多项式何时只有实根（Rather，第 8 节第 1 项）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-054321-1B2A-RatherConnectedGeneralPositionPolynomialRealRoots",
+  "review_scope": {
+    "boundary_cases": "The singleton graph is included. The empty vertex type is excluded by Nonempty V. The empty subset contributes one to the coefficient at zero, and all sizes above the vertex count contribute zero.",
+    "correspondence": {
+      "conclusion": "Real-rootedness means that every complex zero has zero imaginary part. The biconditional compares this predicate with the graph being the top simple graph on its vertex type.",
+      "correspondence": "The frozen README’s statement and definitions agree with the seven Lean fragments. The accepted English text is verbatim in that README, and its accepted Chinese translation has the same quantifiers, definitions, and implications.",
+      "definitions": "Rather §1, pp. 1–2, uses finite simple undirected graphs and shortest paths. Section 2, p. 4, specifies general position, the subset counts by size, and their ordinary generating polynomial.",
+      "hypotheses": "The target binds a finite vertex type, a simple graph, and decidable equality, then requires nonemptiness and connectedness. Connectedness makes the shortest-path distances finite.",
+      "reviewer": "site-review-cUBGoHm0CtpwUbHfr_aFU4py1uyltl312W1ZgdTWSY0",
+      "scope": "The biconditional covers all nonempty finite connected simple undirected graphs, including the connected members of the families named in the source. The source’s broad research direction also allows other scopes.",
+      "source_statement": "Rather §8, item 1, p. 29, asks about graph families and singles out chordal, bipartite, and claw-free graphs. The frozen manuscript formulates the precise connected specialization supported by the fixed upstream classification."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and defines its graph predicate, coefficient count, polynomial, and root predicate locally. The proof citation refers to a fixed TrureTuring theorem with the same connected scope.",
+    "domains": "Vertices range over a finite Lean Type, subsets over finsets of that type, sizes over natural numbers, coefficients over the integers, and the zeros tested over the complex numbers.",
+    "nonvacuity": "The singleton complete graph and the three-vertex path both satisfy the graph hypotheses. General position includes the empty subset, so the degree-zero coefficient of the polynomial is one.",
+    "preparer": "site-publication-e276029d184b90fad4d9614b441ae51739dc529a",
+    "reviewer": "site-review-cUBGoHm0CtpwUbHfr_aFU4py1uyltl312W1ZgdTWSY0",
+    "source_sha256": "6652de8b5c1374385eaf8ff2024e27947109685c4efb8e9bcf284c50c16897c0",
+    "target_digest": "8316c944049da0083f869858081358b064d607a1962ae6be6a89d7b3d32f453c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bilal Ahmad Rather"
+    ],
+    "locator": "arXiv:2603.06930v3, §8, item 1, printed and PDF p. 29, restricted to nonempty finite connected graphs. Definitions in §1, pp. 1–2, and §2, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Rather asks for real-rootedness results for graph families and singles out chordal, bipartite and claw-free graphs. The linked TrureTuring theorem characterizes real-rootedness for every nonempty finite connected simple graph.",
+    "revision": "e276029d184b90fad4d9614b441ae51739dc529a",
+    "sha256": "6652de8b5c1374385eaf8ff2024e27947109685c4efb8e9bcf284c50c16897c0"
+  },
+  "source_digest": "6652de8b5c1374385eaf8ff2024e27947109685c4efb8e9bcf284c50c16897c0",
+  "sources": {
+    "README.md": {
+      "sha256": "6652de8b5c1374385eaf8ff2024e27947109685c4efb8e9bcf284c50c16897c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial SimpleGraph\nopen scoped BigOperators\n\n/-- The middle vertex lies on a shortest path between the other two vertices. -/\ndef RatherGP.OnGeodesic {V : Type*} (G : SimpleGraph V) (u v w : V) : Prop :=\n  G.dist u v + G.dist v w = G.dist u w\n\n/-- Among three distinct selected vertices, none lies on a shortest path between the others. -/\ndef RatherGP.IsGeneralPosition {V : Type*} (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ u ∈ S, ∀ v ∈ S, ∀ w ∈ S, u ≠ v → v ≠ w → u ≠ w → ¬ RatherGP.OnGeodesic G u v w\n\nopen Classical in\n/-- The number of general position subsets of size k. -/\nnoncomputable def RatherGP.alpha {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Finset V)).filter fun S =>\n    S.card = k ∧ RatherGP.IsGeneralPosition G S).card\n\n/-- The generating polynomial for general position subsets, counted by size. -/\nnoncomputable def RatherGP.psi {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : ℤ[X] :=\n  ∑ k ∈ Finset.range (Fintype.card V + 1), C (RatherGP.alpha G k : ℤ) * X ^ k\n\n/-- The general position polynomial has only real zeros. -/\ndef RatherGP.IsRealRooted {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Prop :=\n  ∀ z : ℂ, aeval z (RatherGP.psi G) = 0 → z.im = 0\n\n/-- The connected-graph classification for Rather, arXiv:2603.06930v3, §8, item 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V), Nonempty V → G.Connected →\n    (RatherGP.IsRealRooted G ↔ G = ⊤)\n",
+    "state": "preparing",
+    "target_digest": "8316c944049da0083f869858081358b064d607a1962ae6be6a89d7b3d32f453c"
+  },
+  "target_id": "proposition"
+}
