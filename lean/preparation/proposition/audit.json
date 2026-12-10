@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton graph is included. The empty vertex type and disconnected graphs are outside this connected classification.",
+      "clause": "graph-domain",
+      "conclusion": "The real-rootedness equivalence applies to each graph satisfying both assumptions, on the same finite vertex set.",
+      "definitions": "SimpleGraph models symmetric, irreflexive adjacency, and Fintype makes the vertex set finite. DecidableEq supports finset operations on vertices.",
+      "dependencies": "Only Mathlib graph and finite-type interfaces enter the frozen graph binder. Every finite vertex set admits decidable equality classically.",
+      "hypotheses": "Nonempty V and G.Connected are the two explicit applicability assumptions. The first requires a vertex and the second provides paths between vertices.",
+      "nonvacuity": "A one-vertex graph is an instance of the hypotheses. Connected noncomplete graphs such as the three-vertex path also lie in the domain.",
+      "quantifiers": "The target universally quantifies the vertex type, its finite and decidable equality instances, and the graph on that type.",
+      "scope_and_credit": "Rather gives the finite simple undirected convention in §1, p. 1, and begins the general position definition with a connected graph on pp. 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distance on a vertex to itself is zero. The general position test separately imposes pairwise distinctness before testing the equality.",
+      "clause": "shortest-path-distance",
+      "conclusion": "Equality says that the distance from u to w is attained via v. Its orientation is the symmetric form of the displayed source equality.",
+      "definitions": "SimpleGraph.dist gives the length of a shortest path for reachable vertices. The sum of the two distances via v is compared to the distance between u and w.",
+      "dependencies": "The test uses Mathlib SimpleGraph.dist and equality and addition of natural numbers.",
+      "hypotheses": "Connectedness gives reachability for every pair used by the test, so each distance represents a finite shortest-path length.",
+      "nonvacuity": "Every connected graph has finite distances between its vertices. A three-vertex path has endpoints at distance two and adjacent vertices at distance one.",
+      "quantifiers": "The distance is defined on each pair of vertices. OnGeodesic tests three such distances in the ordered roles u, v, and w.",
+      "scope_and_credit": "This is the distance convention used in §1, pp. 1–2, and the geodesic equality is repeated in §2, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set, any singleton, and every two-element set satisfy the predicate because they contain no triple of pairwise distinct vertices.",
+      "clause": "general-position-sets",
+      "conclusion": "The negated equality forbids any selected middle vertex on a shortest path between distinct selected endpoints. Every choice of middle vertex is covered.",
+      "definitions": "A finset of vertices represents a subset. OnGeodesic uses the shortest-path distance equality with v as the middle vertex.",
+      "dependencies": "The predicate uses finset membership, vertex inequality, and the locally defined distance test. Connectivity is supplied when the classification applies it.",
+      "hypotheses": "All three vertices must be members of S and all three unequal comparisons must hold before the prohibition applies.",
+      "nonvacuity": "The entire three-vertex path fails the predicate, while its proper subsets pass. This distinguishes subsets inside a connected graph.",
+      "quantifiers": "For every ordered triple of vertices selected from S, the three inequalities implement pairwise distinctness.",
+      "scope_and_credit": "The triple condition is Rather’s definition in §1, p. 2, and §2, p. 4. The names u, v, and w occupy the source roles x, y, and z.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the empty subset is the sole contributor. At k exceeding the vertex count the filter is empty.",
+      "clause": "coefficient-count",
+      "conclusion": "The output counts subsets of the specified cardinality, with contribution one per qualifying subset.",
+      "definitions": "The filter selects exactly the subsets of cardinality k that satisfy RatherGP.IsGeneralPosition. The final cardinality is the coefficient.",
+      "dependencies": "The frozen definition uses finite enumeration, filtering, and cardinality from Mathlib together with the local general position predicate.",
+      "hypotheses": "Fintype V enumerates the finite vertex set and DecidableEq V supports finset representation. Classical decidability supplies the filter predicate.",
+      "nonvacuity": "The constant coefficient is one because the empty subset qualifies. On any nonempty graph all the singleton subsets contribute to the coefficient at k = 1.",
+      "quantifiers": "The natural number k ranges over all nonnegative integers. The finite universe ranges over each subset of V once.",
+      "scope_and_credit": "The nonnegative size indexing and counting convention are given in §2, p. 4, which also specifies the constant coefficient one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes the constant term and the term of degree equal to the vertex count. The latter may have coefficient zero.",
+      "clause": "generating-polynomial",
+      "conclusion": "Each ordinary generating polynomial coefficient is the count at the matching degree. All coefficients at larger degrees vanish.",
+      "definitions": "The expression constructs an integer polynomial using the constant embedding C for each count and multiplying by the corresponding monomial X ^ k.",
+      "dependencies": "The sum uses Mathlib BigOperators, finite ranges, integer coefficients and Polynomial.C. The coefficient count comes from RatherGP.alpha.",
+      "hypotheses": "The vertex type is finite and the coefficients are the subset counts from the preceding definition. The range follows from the cardinality bound for a subset.",
+      "nonvacuity": "The constant coefficient one ensures that the polynomial is nonzero. A singleton vertex set gives the terms at both indices zero and one.",
+      "quantifiers": "The index runs from zero through the full vertex count, inclusive. Finiteness makes this equivalent to the source sum over all nonnegative k.",
+      "scope_and_credit": "Rather defines the generating polynomial in §2, p. 4, using all k ≥ 0. The finite presentation writes its complete potentially nonzero range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated real root meets the predicate at its value. The universal implication also has its usual meaning for a polynomial with no zeros.",
+      "clause": "real-zeros",
+      "conclusion": "Every root has zero imaginary part. The predicate specifies the locations of all roots and allows arbitrary multiplicities.",
+      "definitions": "Polynomial.aeval evaluates the integer polynomial in the complex numbers, using the canonical coefficient map. A complex number is real exactly when its imaginary part is zero.",
+      "dependencies": "The test uses Mathlib complex numbers, the imaginary-part projection, polynomial evaluation, and the canonical integer algebra on the complex numbers.",
+      "hypotheses": "The root hypothesis is equality to zero after complex evaluation of the same generating polynomial defined above.",
+      "nonvacuity": "The polynomial’s constant coefficient is one, excluding an identically zero polynomial. On a one-vertex graph, the polynomial 1 + X has the real zero −1.",
+      "quantifiers": "Every complex z is considered. The implication applies to z exactly when the evaluation at z is zero.",
+      "scope_and_credit": "The definition interprets Rather’s real-rootedness question in §8, item 1, p. 29, and is the root predicate of the fixed connected classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is a complete connected graph. The scope is restricted to nonempty connected graphs, where the distance interpretation agrees with the source.",
+      "clause": "connected-equivalence",
+      "conclusion": "Real-rootedness implies completeness and completeness implies real-rootedness. The goal registers their conjunction as a biconditional.",
+      "definitions": "The left side tests all complex roots. The top simple graph on V has an edge between every two distinct vertices, which implements completeness.",
+      "dependencies": "The frozen goal uses local polynomial definitions and the Mathlib order on SimpleGraph. TrureTuring is a dependency of the proposed proof citation.",
+      "hypotheses": "Both implications assume a nonempty finite connected graph. The underlying finite simple undirected graph is the same on both sides.",
+      "nonvacuity": "There are complete and noncomplete graphs within the connected domain, such as a singleton and the three-vertex path, respectively.",
+      "quantifiers": "This biconditional holds for each graph in the immediately preceding universal binder under both graph hypotheses.",
+      "scope_and_credit": "Rather raises real-rootedness for graph families in §8, item 1. The connected biconditional is the precise scope of the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "42d536262a505a5cd8b820cb3061fbf683cfc0e921bca91318004b56480d300d",
+  "repository": "lean4human/L4H-20261210-054321-1B2A-RatherConnectedGeneralPositionPolynomialRealRoots",
+  "reviewer_operation": "site-review-cUBGoHm0CtpwUbHfr_aFU4py1uyltl312W1ZgdTWSY0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README supplies the graph domain, geodesic convention, general position test, size-indexed counts, generating polynomial, complex-root predicate, and complete-graph equivalence. Each is anchored to the frozen Lean bytes. Rather’s pp. 1–2 and 4 supply the definitions, and §8, item 1, p. 29, supplies the real-rootedness direction. The frozen biconditional poses the precise nonempty connected classification credited to the fixed TrureTuring theorem. Balanced multipartite coefficient classifications, comparisons with other graph polynomials, and bounds on zeros occur as separate questions or directions in §8, items 2–4.",
+  "source_digest": "6652de8b5c1374385eaf8ff2024e27947109685c4efb8e9bcf284c50c16897c0",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这一分类确定哪些连通图的一般位置多项式只有实根，也同时判定 Rather 所列弦图、二部图和无爪图中的连通成员。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton graph is included. The empty vertex type is excluded by Nonempty V. The empty subset contributes one to the coefficient at zero, and all sizes above the vertex count contribute zero.",
+        "correspondence": {
+          "conclusion": "Real-rootedness means that every complex zero has zero imaginary part. The biconditional compares this predicate with the graph being the top simple graph on its vertex type.",
+          "correspondence": "The frozen README’s statement and definitions agree with the seven Lean fragments. The accepted English text is verbatim in that README, and its accepted Chinese translation has the same quantifiers, definitions, and implications.",
+          "definitions": "Rather §1, pp. 1–2, uses finite simple undirected graphs and shortest paths. Section 2, p. 4, specifies general position, the subset counts by size, and their ordinary generating polynomial.",
+          "hypotheses": "The target binds a finite vertex type, a simple graph, and decidable equality, then requires nonemptiness and connectedness. Connectedness makes the shortest-path distances finite.",
+          "reviewer": "site-review-cUBGoHm0CtpwUbHfr_aFU4py1uyltl312W1ZgdTWSY0",
+          "scope": "The biconditional covers all nonempty finite connected simple undirected graphs, including the connected members of the families named in the source. The source’s broad research direction also allows other scopes.",
+          "source_statement": "Rather §8, item 1, p. 29, asks about graph families and singles out chordal, bipartite, and claw-free graphs. The frozen manuscript formulates the precise connected specialization supported by the fixed upstream classification."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and defines its graph predicate, coefficient count, polynomial, and root predicate locally. The proof citation refers to a fixed TrureTuring theorem with the same connected scope.",
+        "domains": "Vertices range over a finite Lean Type, subsets over finsets of that type, sizes over natural numbers, coefficients over the integers, and the zeros tested over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "8f62ee139a31e86d7b849132c5cd65b69b2270610139df3143785bbf0bc9593d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "42d536262a505a5cd8b820cb3061fbf683cfc0e921bca91318004b56480d300d"
+        },
+        "nonvacuity": "The singleton complete graph and the three-vertex path both satisfy the graph hypotheses. General position includes the empty subset, so the degree-zero coefficient of the polynomial is one.",
+        "preparer": "site-publication-e276029d184b90fad4d9614b441ae51739dc529a",
+        "reviewer": "site-review-cUBGoHm0CtpwUbHfr_aFU4py1uyltl312W1ZgdTWSY0",
+        "source_sha256": "6652de8b5c1374385eaf8ff2024e27947109685c4efb8e9bcf284c50c16897c0",
+        "target_digest": "8316c944049da0083f869858081358b064d607a1962ae6be6a89d7b3d32f453c"
+      },
       "source": {
         "authors": [
           "Bilal Ahmad Rather"
@@ -34,7 +58,7 @@
         "revision": "e276029d184b90fad4d9614b441ae51739dc529a",
         "sha256": "6652de8b5c1374385eaf8ff2024e27947109685c4efb8e9bcf284c50c16897c0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8316c944049da0083f869858081358b064d607a1962ae6be6a89d7b3d32f453c"
     }
   }
